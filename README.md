@@ -33,4 +33,4 @@ Class: composition.
 - Its text is 43 base64url characters without padding. Reading refuses padding, any other length and any other alphabet.
 - Its `digest` is the SHA-256 of its bytes. Only the digest is meant to be stored.
 - Two digests are compared in time that does not depend on where they differ (`NIST.FIPS.180.4.Digest ==`).
-- A `Secret` is neither `Equatable`, printable nor `Sendable`: compare digests, write its text only where it is handed to a client, and pass it on as `sending`.
+- Two secrets are equal when their bytes are, compared in time that does not depend on where they differ. A `Secret` is not printable: write its text only where it is handed to a client.
