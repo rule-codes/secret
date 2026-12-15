@@ -61,4 +61,14 @@ struct `Secret Tests` {
         #expect(first.bytes != second.bytes)
         #expect(first.digest != second.digest)
     }
+
+    @Test
+    func `a secret equals the secret read back from its text, and no other`() {
+        var generator = Counter(state: 7)
+        let secret = Secret(using: &generator)
+        let other = Secret(using: &generator)
+        #expect(Secret(encoded: secret.encoded) == secret)
+        #expect(secret != other)
+        #expect(Set([secret, other, secret]).count == 2)
+    }
 }

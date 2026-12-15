@@ -41,3 +41,24 @@ extension Secret {
         return String(decoding: codes.map(\.underlying), as: UTF8.self)
     }
 }
+
+extension Secret: Sendable {}
+
+extension Secret: Equatable {
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        guard lhs.bytes.count == rhs.bytes.count else { return false }
+        var difference: UInt8 = 0
+        for index in lhs.bytes.indices {
+            difference |= lhs.bytes[index].bitPattern ^ rhs.bytes[index].bitPattern
+        }
+        return difference == 0
+    }
+}
+
+extension Secret: Hashable {
+    public func hash(into hasher: inout Hasher) {
+        for byte in bytes {
+            hasher.combine(byte.bitPattern)
+        }
+    }
+}
