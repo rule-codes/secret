@@ -1,0 +1,2 @@
+description: Use this package when a server hands a client a random secret (a session, a sign-in link, an API key, a pending sign-in) and keeps only its SHA-256 digest, to check the secret when the client brings it back.
+class: composition
