@@ -1,8 +1,10 @@
 # secret
 
-Use this package when a server hands a client a random secret (a session, a sign-in link, an API key, a pending sign-in) and keeps only its SHA-256 digest, to check the secret when the client brings it back.
+A random secret handed to a client and kept only as its SHA-256 digest.
 
 Class: composition.
+
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
 
 ## Install
 

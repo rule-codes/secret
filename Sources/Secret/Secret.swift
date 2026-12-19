@@ -37,8 +37,7 @@ extension Secret {
     }
 
     public var encoded: String {
-        let codes = IETF.RFC.`4648`.Base64.URL.encode(bytes, padding: .omitted)
-        return String(decoding: codes.map(\.underlying), as: UTF8.self)
+        bytes.base64URL.encoded(padding: .omitted)
     }
 }
 
