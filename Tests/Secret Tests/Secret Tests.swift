@@ -71,4 +71,22 @@ struct `Secret Tests` {
         #expect(secret != other)
         #expect(Set([secret, other, secret]).count == 2)
     }
+
+    @Test
+    func `a token's digest is the SHA-256 of its text's UTF-8 bytes`() {
+        let token = Secret.Token("rk_0123abcd")
+        #expect(token.digest == NIST.FIPS.`180`.`4`.SHA256.digest(Array("rk_0123abcd".utf8).map(Byte.init(bitPattern:))))
+        #expect(token.digest.count == 32)
+    }
+
+    @Test
+    func `a token's digest in hex is stable`() {
+        #expect(Secret.Token("abc").digest.hex == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+        #expect(Secret.Token("").digest.hex == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+    }
+
+    @Test
+    func `two tokens give two digests`() {
+        #expect(Secret.Token("first").digest != Secret.Token("second").digest)
+    }
 }
