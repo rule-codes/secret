@@ -1,7 +1,7 @@
 internal import ASCII
 public import Byte
-public import FIPS_180_4
 internal import IETF_RFC_4648
+public import NIST_FIPS_180_4
 
 public struct Secret {
     public let bytes: [Byte]

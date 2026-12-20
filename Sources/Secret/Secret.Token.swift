@@ -1,5 +1,5 @@
 internal import Byte
-public import FIPS_180_4
+public import NIST_FIPS_180_4
 
 extension Secret {
     public struct Token {
