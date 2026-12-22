@@ -13,8 +13,8 @@ public struct Secret {
 }
 
 extension Secret {
-    public var digest: NIST.FIPS.`180`.`4`.Digest {
-        NIST.FIPS.`180`.`4`.SHA256.digest(bytes)
+    public var digest: NIST.FIPS.`180-4`.Digest {
+        NIST.FIPS.`180-4`.SHA256.digest(bytes)
     }
 }
 

@@ -11,8 +11,8 @@ extension Secret {
 }
 
 extension Secret.Token {
-    public var digest: NIST.FIPS.`180`.`4`.Digest {
-        NIST.FIPS.`180`.`4`.SHA256.digest(text.utf8Span.span.bytes)
+    public var digest: NIST.FIPS.`180-4`.Digest {
+        NIST.FIPS.`180-4`.SHA256.digest(text.utf8Span.span.bytes)
     }
 }
 

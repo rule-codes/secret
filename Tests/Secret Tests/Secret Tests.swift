@@ -53,7 +53,7 @@ struct `Secret Tests` {
     func `its digest is the SHA-256 of its bytes`() {
         var generator = Counter(state: 3)
         let secret = Secret(using: &generator)
-        #expect(secret.digest == NIST.FIPS.`180`.`4`.SHA256.digest(secret.bytes))
+        #expect(secret.digest == NIST.FIPS.`180-4`.SHA256.digest(secret.bytes))
         #expect(secret.digest.count == 32)
     }
 
@@ -79,7 +79,7 @@ struct `Secret Tests` {
     @Test
     func `a token's digest is the SHA-256 of its text's UTF-8 bytes`() {
         let token = Secret.Token("rk_0123abcd")
-        #expect(token.digest == NIST.FIPS.`180`.`4`.SHA256.digest(Array("rk_0123abcd".utf8).map(Byte.init(bitPattern:))))
+        #expect(token.digest == NIST.FIPS.`180-4`.SHA256.digest(Array("rk_0123abcd".utf8).map(Byte.init(bitPattern:))))
         #expect(token.digest.count == 32)
     }
 
