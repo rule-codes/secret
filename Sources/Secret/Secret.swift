@@ -1,5 +1,6 @@
 internal import ASCII
 public import Byte
+internal import Cardinal
 internal import IETF_RFC_4648
 public import NIST_FIPS_180_4
 
@@ -7,15 +8,7 @@ public struct Secret {
     public let bytes: [Byte]
 
     public init(using generator: inout some RandomNumberGenerator) {
-        var bytes: [Byte] = []
-        bytes.reserveCapacity(Self.count)
-        for _ in 0..<Self.count / 8 {
-            let word = generator.next()
-            for shift in stride(from: 0, to: 64, by: 8) {
-                bytes.append(Byte(bitPattern: UInt8(truncatingIfNeeded: word >> UInt64(shift))))
-            }
-        }
-        self.bytes = bytes
+        self.bytes = .random(count: Self.count, using: &generator)
     }
 }
 
@@ -26,12 +19,12 @@ extension Secret {
 }
 
 extension Secret {
-    static let count = 32
+    static let count: Cardinal = 32
 
     public init?(encoded: String) {
         guard !encoded.contains("="),
             let decoded = IETF.RFC.`4648`.Base64.URL.decode(encoded, strictness: .strict),
-            decoded.count == Self.count
+            decoded.count == Int(bitPattern: Self.count)
         else { return nil }
         self.bytes = decoded
     }
