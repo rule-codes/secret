@@ -1,4 +1,3 @@
-internal import Byte
 public import NIST_FIPS_180_4
 
 extension Secret {
@@ -13,7 +12,7 @@ extension Secret {
 
 extension Secret.Token {
     public var digest: NIST.FIPS.`180`.`4`.Digest {
-        NIST.FIPS.`180`.`4`.SHA256.digest(text.utf8.map(Byte.init(bitPattern:)))
+        NIST.FIPS.`180`.`4`.SHA256.digest(text.utf8Span.span.bytes)
     }
 }
 
