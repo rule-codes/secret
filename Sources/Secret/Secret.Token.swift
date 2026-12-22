@@ -17,3 +17,15 @@ extension Secret.Token {
 }
 
 extension Secret.Token: Sendable {}
+
+extension Secret.Token: Equatable {
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.digest == rhs.digest
+    }
+}
+
+extension Secret.Token: Hashable {
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(digest)
+    }
+}

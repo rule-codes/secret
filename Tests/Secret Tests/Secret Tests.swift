@@ -3,6 +3,10 @@ import NIST_FIPS_180_4
 import Secret
 import Testing
 
+#if JSON
+    import JSON
+#endif
+
 @Suite
 struct `Secret Tests` {
     struct Counter: RandomNumberGenerator {
@@ -89,4 +93,22 @@ struct `Secret Tests` {
     func `two tokens give two digests`() {
         #expect(Secret.Token("first").digest != Secret.Token("second").digest)
     }
+
+    @Test
+    func `a token equals a token of the same text, and no other`() {
+        #expect(Secret.Token("first") == Secret.Token("first"))
+        #expect(Secret.Token("first") != Secret.Token("second"))
+        #expect(Set([Secret.Token("first"), Secret.Token("second"), Secret.Token("first")]).count == 2)
+    }
+
+    #if JSON
+        @Test
+        func `a token is written to JSON as its text, and read back from it`() throws {
+            let token = Secret.Token("rk_0123abcd")
+            var written: [UInt8] = []
+            try Secret.Token.coder.serialize(token, into: &written)
+            #expect(String(decoding: written, as: UTF8.self) == #""rk_0123abcd""#)
+            #expect(try Secret.Token(jsonString: #""rk_0123abcd""#) == token)
+        }
+    #endif
 }
