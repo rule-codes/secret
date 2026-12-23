@@ -2,7 +2,7 @@ internal import ASCII
 public import Byte
 internal import Cardinal
 internal import IETF_RFC_4648
-public import NIST_FIPS_180_4
+public import NIST_FIPS_180
 
 public struct Secret {
     public let bytes: [Byte]
@@ -13,8 +13,8 @@ public struct Secret {
 }
 
 extension Secret {
-    public var digest: NIST.FIPS.`180-4`.Digest {
-        NIST.FIPS.`180-4`.SHA256.digest(bytes)
+    public var digest: NIST.FIPS.`180`.Digest {
+        NIST.FIPS.`180`.SHA256.digest(bytes)
     }
 }
 

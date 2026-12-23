@@ -1,4 +1,4 @@
-public import NIST_FIPS_180_4
+public import NIST_FIPS_180
 
 extension Secret {
     public struct Token {
@@ -11,8 +11,8 @@ extension Secret {
 }
 
 extension Secret.Token {
-    public var digest: NIST.FIPS.`180-4`.Digest {
-        NIST.FIPS.`180-4`.SHA256.digest(text.utf8Span.span.bytes)
+    public var digest: NIST.FIPS.`180`.Digest {
+        NIST.FIPS.`180`.SHA256.digest(text.utf8Span.span.bytes)
     }
 }
 
