@@ -90,6 +90,13 @@ struct `Secret Tests` {
     }
 
     @Test
+    func `the token of a secret is the secret's text`() {
+        var generator = Counter(state: 7)
+        let secret = Secret(using: &generator)
+        #expect(Secret.Token(secret).text == secret.encoded)
+    }
+
+    @Test
     func `two tokens give two digests`() {
         #expect(Secret.Token("first").digest != Secret.Token("second").digest)
     }

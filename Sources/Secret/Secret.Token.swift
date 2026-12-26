@@ -11,6 +11,12 @@ extension Secret {
 }
 
 extension Secret.Token {
+    public init(_ secret: Secret) {
+        self.init(secret.encoded)
+    }
+}
+
+extension Secret.Token {
     public var digest: NIST.FIPS.`180`.Digest {
         NIST.FIPS.`180`.SHA256.digest(text.utf8Span.span.bytes)
     }
