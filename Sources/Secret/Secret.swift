@@ -38,10 +38,9 @@ extension Secret: Sendable {}
 
 extension Secret: Equatable {
     public static func == (lhs: Self, rhs: Self) -> Bool {
-        guard lhs.bytes.count == rhs.bytes.count else { return false }
         var difference: UInt8 = 0
-        for index in lhs.bytes.indices {
-            difference |= lhs.bytes[index].bitPattern ^ rhs.bytes[index].bitPattern
+        for (left, right) in zip(lhs.bytes, rhs.bytes) {
+            difference |= left.bitPattern ^ right.bitPattern
         }
         return difference == 0
     }

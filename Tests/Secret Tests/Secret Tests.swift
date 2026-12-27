@@ -77,6 +77,17 @@ struct `Secret Tests` {
     }
 
     @Test
+    func `a secret that differs in one byte, the first or the last, is another`() throws {
+        let zero = try #require(Secret(encoded: String(repeating: "A", count: 43)))
+        let first = try #require(Secret(encoded: "B" + String(repeating: "A", count: 42)))
+        let last = try #require(Secret(encoded: String(repeating: "A", count: 42) + "E"))
+        #expect(zero.bytes == Array(repeating: Byte(bitPattern: 0), count: 32))
+        #expect(zero != first)
+        #expect(zero != last)
+        #expect(first != last)
+    }
+
+    @Test
     func `a token's digest is the SHA-256 of its text's UTF-8 bytes`() {
         let token = Secret.Token("rk_0123abcd")
         #expect(token.digest == NIST.FIPS.`180`.SHA256.digest(Array("rk_0123abcd".utf8).map(Byte.init(bitPattern:))))
