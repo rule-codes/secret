@@ -1,0 +1,9 @@
+[
+  {
+    "place": "Sources/Secret/Secret.swift init call",
+    "digest": "2c6bf3184a7660e6-b441115858566487",
+    "claim": "safe",
+    "reason": "The stored property bytes is declared as [Byte], so the element that random makes is a Byte, and never an ASCII.Code or a Finite.Ordinal, whose initializers hold the traps the tool names. The count is the constant 32 of Secret.count.",
+    "writer": 9929
+  }
+]
