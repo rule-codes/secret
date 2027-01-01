@@ -25,6 +25,7 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ## Traits
 
+- `Form`
 - `JSON`
 
 ## Platforms

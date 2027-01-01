@@ -16,6 +16,14 @@ extension Secret.Token {
     }
 }
 
+extension Secret.Token: RawRepresentable {
+    public init(rawValue: String) {
+        self.init(rawValue)
+    }
+
+    public var rawValue: String { text }
+}
+
 extension Secret.Token {
     public var digest: NIST.FIPS.`180`.Digest {
         NIST.FIPS.`180`.SHA256.digest(text.utf8Span.span.bytes)

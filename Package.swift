@@ -15,12 +15,14 @@ let package = Package(
         .library(name: "Secret", targets: ["Secret"])
     ],
     traits: [
-        .trait(name: "JSON", description: "The JSON coding of a token, as its text")
+        .trait(name: "Form", description: "The form coding of a token, as its text"),
+        .trait(name: "JSON", description: "The JSON coding of a token, as its text"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/ascii", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/form", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
         .package(url: "https://github.com/rule-codes/json", branch: "main"),
         .package(url: "https://github.com/rule-codes/nist-fips-180", branch: "main"),
@@ -32,6 +34,7 @@ let package = Package(
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Form", package: "form", condition: .when(traits: ["Form"])),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "JSON", package: "json", condition: .when(traits: ["JSON"])),
                 .product(name: "NIST FIPS 180", package: "nist-fips-180"),
@@ -42,6 +45,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Secret"),
                 .product(name: "Byte", package: "byte"),
+                .product(name: "Form", package: "form", condition: .when(traits: ["Form"])),
                 .product(name: "JSON", package: "json", condition: .when(traits: ["JSON"])),
                 .product(name: "NIST FIPS 180", package: "nist-fips-180"),
             ]

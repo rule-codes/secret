@@ -3,6 +3,10 @@ import NIST_FIPS_180
 import Secret
 import Testing
 
+#if Form
+    import Form
+#endif
+
 #if JSON
     import JSON
 #endif
@@ -126,6 +130,18 @@ struct `Secret Tests` {
             let written: [Byte] = try Secret.Token.coder.serialize(token)
             #expect(String(decoding: written, as: UTF8.self) == #""rk_0123abcd""#)
             #expect(try Secret.Token(jsonString: #""rk_0123abcd""#) == token)
+        }
+    #endif
+
+    #if Form
+        @Test(arguments: ["rk_0123abcd", "", "not=base64 url"])
+        func `a token is one form value that holds its text as it stands`(text: String) throws {
+            var node = Form.Node.empty
+            try Secret.Token.fields.serialize(Secret.Token(text), into: &node)
+            #expect(try String.fields.parse(&node) == text)
+            var written = Form.Node.empty
+            try String.fields.serialize(text, into: &written)
+            #expect(try Secret.Token.fields.parse(&written) == Secret.Token(text))
         }
     #endif
 }
