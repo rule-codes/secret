@@ -123,8 +123,7 @@ struct `Secret Tests` {
         @Test
         func `a token is written to JSON as its text, and read back from it`() throws {
             let token = Secret.Token("rk_0123abcd")
-            var written: [UInt8] = []
-            try Secret.Token.coder.serialize(token, into: &written)
+            let written: [Byte] = try Secret.Token.coder.serialize(token)
             #expect(String(decoding: written, as: UTF8.self) == #""rk_0123abcd""#)
             #expect(try Secret.Token(jsonString: #""rk_0123abcd""#) == token)
         }
