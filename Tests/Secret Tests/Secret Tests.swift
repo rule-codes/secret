@@ -94,7 +94,7 @@ struct `Secret Tests` {
     @Test
     func `a token's digest is the SHA-256 of its text's UTF-8 bytes`() {
         let token = Secret.Token("rk_0123abcd")
-        #expect(token.digest == NIST.FIPS.`180`.SHA256.digest(Array("rk_0123abcd".utf8).map(Byte.init(bitPattern:))))
+        #expect(token.digest == NIST.FIPS.`180`.SHA256.digest([Byte](utf8: "rk_0123abcd")))
         #expect(token.digest.count == 32)
     }
 
